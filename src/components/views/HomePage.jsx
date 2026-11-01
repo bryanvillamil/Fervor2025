@@ -37,8 +37,8 @@ import NightSky from '../ui/NightSky';
 const COMET_INTERVAL = [7, 16];
 
 const PREACHERS = [
-  { name: 'Jhon Fabio García', role: 'Secretario de la IPUC', title: 'Pastor' },
   { name: 'David Alomia', role: 'Viceveedor Nacional', title: 'Pastor' },
+  { name: 'Andrés Giraldo', role: 'Supervisor D9', title: 'Pastor' },
   { name: 'Jader Moreno', role: 'Supervisor D22', title: 'Pastor' },
   { name: 'Jorge Yepes', role: 'Presbítero B D9', title: 'Pastor' },
   { name: 'Carlos Carvajal', role: 'Vicepresidente CP D9', title: 'Pastor' },
@@ -270,6 +270,40 @@ const HomePage = () => {
             className="large-hero-flyer-image absolute inset-0 h-full w-full object-cover object-center sm:object-contain"
           />
 
+          {/* Layer 2a: Predicadores — rise from behind the wordmark. The box
+              mirrors the logo's size/offset so they stay anchored to it at every
+              breakpoint; proportions come from the official flyer. */}
+          <div
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            aria-hidden="true"
+          >
+            <div className="relative aspect-[1483/524] w-[90%] -translate-y-[38%] sm:w-[56%] sm:-translate-y-[2%]">
+              <motion.img
+                src="/fervor-predicadores-hero.png"
+                alt=""
+                width="1062"
+                height="312"
+                initial={
+                  reduceMotion
+                    ? false
+                    : { opacity: 0, y: 60, scale: 0.96, filter: 'blur(10px)' }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                transition={{
+                  delay: 1.1,
+                  duration: 1.6,
+                  ease: [0.22, 1, 0.36, 1],
+                  opacity: { delay: 1.0, duration: 1.2 },
+                }}
+                className="absolute bottom-[66%] left-[3%] h-auto w-[98%] max-w-none origin-bottom"
+                style={{
+                  maskImage: 'linear-gradient(to bottom, black 78%, transparent)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 78%, transparent)',
+                }}
+              />
+            </div>
+          </div>
+
           {/* Layer 2: People + logo — smooth cinematic entrance */}
           <motion.div
             initial={
@@ -302,13 +336,13 @@ const HomePage = () => {
               alt="Fervor 2026 — Identidad Celestial"
               width="991"
               height="341"
-              className="h-auto w-[90%] max-w-none -translate-y-[38%] object-contain sm:w-[64%] sm:-translate-y-[16%] lg:-translate-y-[10%] lg:w-[62%]"
+              className="h-auto w-[90%] max-w-none -translate-y-[38%] object-contain sm:w-[56%] sm:-translate-y-[2%]"
             />
           </motion.div>
         </div>
 
-        {/* Top-center CTA — between the flyer heading and main wordmark */}
-        <div className="absolute left-1/2 top-[14%] z-20 -translate-x-1/2 sm:top-[17%]">
+        {/* CTA — the space above the wordmark belongs to the preachers. Mobile: in the gap between wordmark and date; sm+: under the date/venue/price block (tablet hides the scroll cue, there is no room for both) */}
+        <div className="absolute left-1/2 top-[55%] z-20 -translate-x-1/2 sm:top-auto sm:bottom-[3%] lg:bottom-[7%]">
           <div className="relative inline-flex">
             <motion.a
               href="https://ticket.movendi.app/fervor-2026"
@@ -347,7 +381,7 @@ const HomePage = () => {
                       transition: { duration: 0.12, ease: 'easeOut' },
                     }
               }
-              className="group relative inline-flex min-h-14 max-w-[calc(100vw-2rem)] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-7 font-montserratBold text-sm uppercase tracking-[0.12em] text-white shadow-[0_20px_45px_-14px_rgba(0,22,42,0.75),0_6px_14px_-6px_rgba(0,22,42,0.45)] transition-shadow duration-300 hover:shadow-[0_30px_64px_-14px_rgba(0,22,42,0.85),0_10px_22px_-6px_rgba(0,22,42,0.5),0_0_28px_-6px_rgba(5,219,242,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:min-h-16 sm:gap-3.5 sm:px-10 sm:text-base sm:tracking-[0.14em]"
+              className="group relative inline-flex min-h-14 max-w-[calc(100vw-2rem)] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-7 font-montserratBold text-sm uppercase tracking-[0.12em] text-white shadow-[0_20px_45px_-14px_rgba(0,22,42,0.75),0_6px_14px_-6px_rgba(0,22,42,0.45)] transition-shadow duration-300 hover:shadow-[0_30px_64px_-14px_rgba(0,22,42,0.85),0_10px_22px_-6px_rgba(0,22,42,0.5),0_0_28px_-6px_rgba(5,219,242,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white lg:min-h-16 lg:gap-3.5 lg:px-10 lg:text-base lg:tracking-[0.14em]"
             >
               {/* Rim light — a single spark tracing the edge. The one loop.
                   On hover it speeds up: the button charges rather than blinks. */}
@@ -374,14 +408,14 @@ const HomePage = () => {
                 <span className="cta-sweep absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
               </span>
 
-              <Ticket className="relative z-10 h-5 w-5 text-terceary transition-[transform,color] duration-300 group-hover:-rotate-12 group-hover:scale-110 group-hover:text-white sm:h-6 sm:w-6" />
+              <Ticket className="relative z-10 h-5 w-5 text-terceary transition-[transform,color] duration-300 group-hover:-rotate-12 group-hover:scale-110 group-hover:text-white lg:h-6 lg:w-6" />
               <span className="relative z-10">Comprar entrada</span>
             </motion.a>
           </div>
         </div>
 
         {/* Independent bottom scroll cue */}
-        <div className="absolute bottom-10 md:bottom-16 left-1/2 z-20 -translate-x-1/2">
+        <div className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 sm:hidden lg:block lg:bottom-3">
           <motion.a
             href="#descubre"
             aria-label="Descubrir más sobre Fervor"
@@ -706,12 +740,8 @@ const HomePage = () => {
                 Asegura tu entrada
               </p>
               <h2 className="font-bebasNeue text-3xl tracking-wide text-white sm:text-4xl">
-                Preventa $45.000
+                Entrada general $48.000
               </h2>
-              <p className="mt-1 text-sm text-white/50">
-                General{' '}
-                <span className="text-terceary line-through">$48.000</span>
-              </p>
             </div>
           </div>
 
