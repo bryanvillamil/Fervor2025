@@ -5,11 +5,17 @@ export interface Props {
   title?: string;
   logoSrc?: string;
   immersive?: boolean;
+  /** Main a todo el ancho, sin orbes ni padding (la página pinta su propio fondo). */
+  fullBleed?: boolean;
+  /** Sin header, footer ni banner de cookies (pantallas de proyección). */
+  bare?: boolean;
 }
 const {
   title = 'Fervor — Identidad Celestial',
   logoSrc = '/logo-fervor-2026.png',
   immersive = false,
+  fullBleed = false,
+  bare = false,
 } = Astro.props as Props;
 ---
 
@@ -61,8 +67,12 @@ const {
         </script>
       </>
     )}
+    {!bare && (
     <header
-      class="relative xl:absolute z-30 w-full bg-white shadow-[0_2px_16px_rgba(0,22,42,0.08)]"
+      class:list={[
+        fullBleed ? 'relative' : 'relative xl:absolute',
+        'z-30 w-full bg-white shadow-[0_2px_16px_rgba(0,22,42,0.08)]',
+      ]}
     >
       <div
         class="container mx-auto grid min-h-16 grid-cols-3 items-center gap-3 px-3 py-2 sm:min-h-20 sm:gap-5 sm:px-4 sm:py-3"
@@ -107,16 +117,17 @@ const {
         </div>
       </div>
     </header>
+    )}
 
     <main
       class:list={[
-        immersive
+        immersive || fullBleed || bare
           ? 'w-full'
           : 'relative mx-auto min-h-[65vh] w-full max-w-6xl px-4 py-8 md:px-8 md:py-12',
       ]}
     >
       {
-        !immersive && (
+        !immersive && !fullBleed && !bare && (
           <>
             <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
               <div class="celestial-orb absolute -left-24 top-10 h-72 w-72 rounded-full bg-terceary/15 blur-3xl" />
@@ -128,6 +139,7 @@ const {
       <slot />
     </main>
 
+    {!bare && (
     <footer
       class="relative overflow-hidden border-t border-white/10 bg-primary text-white"
     >
@@ -192,7 +204,8 @@ const {
         </div>
       </div>
     </footer>
+    )}
 
-    {!immersive && <CookieConsent client:load />}
+    {!immersive && !bare && <CookieConsent client:load />}
   </body>
 </html>

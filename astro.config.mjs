@@ -9,6 +9,9 @@ import vercel from '@astrojs/vercel';
 // https://astro.build/config
 export default defineConfig({
   // site: 'https://comfortdesign.com.co',
+  redirects: {
+    '/registro': '/cuentanos',
+  },
   vite: {
     resolve: {
       alias: {

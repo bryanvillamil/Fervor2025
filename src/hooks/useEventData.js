@@ -342,10 +342,10 @@ export const useEventData = () => {
 
         if (isDuplicate) {
           toast({
-            title: '!Registro ya realizado',
+            title: 'Registro ya realizado',
             description:
               'Solo puedes llenar el formulario con tus datos una vez.',
-            variant: 'destructive',
+            variant: 'warning',
           });
         } else {
           const details =

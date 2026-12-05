@@ -1,0 +1,10 @@
+---
+import '../../index.css';
+import EnVivo from '@/components/cuentanos/EnVivo';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+const title = 'En vivo — Fervor 2026';
+---
+
+<BaseLayout {title} bare>
+  <EnVivo client:only="react" />
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import '../index.css';
+import CuentanosApp from '@/components/cuentanos/CuentanosApp';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+const title = 'Cuéntanos — Fervor 2026';
+const logoSrc = '/logo-fervor-2026.png';
+---
+
+<BaseLayout {title} {logoSrc} fullBleed>
+  <CuentanosApp client:only="react" />
+</BaseLayout>
