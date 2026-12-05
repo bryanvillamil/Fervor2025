@@ -9,7 +9,7 @@
 -- Los testimonios son anónimos, por eso se cuentan aparte.
 
 create or replace function public.fervor_contador(
-  desde timestamptz default '2026-12-07T00:00:00-05:00'
+  desde timestamptz default '-infinity'  -- sin corte: cuenta todo; las pruebas se borran antes del evento
 )
 returns table (
   personas integer,

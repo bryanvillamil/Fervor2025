@@ -3,7 +3,7 @@ import { getSupabase } from '@/lib/supabaseClient';
 
 const TIMEOUT_MS = 8000;
 
-// Desde cuándo contar. Sin la variable, la RPC usa su default (7 dic 2026, 00:00 Bogotá).
+// Desde cuándo contar (opcional). Sin la variable, la RPC cuenta todo lo que hay en las tablas.
 const DESDE = import.meta.env.PUBLIC_CONTADOR_DESDE || null;
 
 const toInt = (v) => {
