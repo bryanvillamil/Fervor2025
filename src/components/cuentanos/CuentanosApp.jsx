@@ -50,17 +50,18 @@ const Opciones = ({ onSelect, contador }) => (
       <span className="inline-block rounded-full border border-terceary/20 bg-terceary/[0.06] px-4 py-1.5 text-[10px] font-montserratBold uppercase tracking-[0.4em] text-terceary/85">
         Tu experiencia importa
       </span>
-      <h1 className="mt-5 font-bebasNeue text-5xl leading-[0.95] tracking-wide text-white sm:text-6xl">
-        Cuéntanos lo que Dios
-        <span className="block text-terceary">hizo esta noche</span>
+      <h1 className="mt-5 text-balance font-bebasNeue text-[2.5rem] leading-[0.95] tracking-wide text-white sm:text-6xl">
+        Cuéntanos lo que Dios{' '}
+        <span className="text-terceary sm:block">hizo esta noche</span>
       </h1>
     </header>
 
-    <div className="mt-10">
+    <div className="mt-8 sm:mt-10">
       <Contador variant="compact" data={contador} />
     </div>
 
-    <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
+    {/* Celular y tablet: filas (icono + texto). Escritorio: 3 tarjetas en columnas. */}
+    <div className="mx-auto mt-8 grid max-w-2xl gap-3 sm:mt-10 sm:gap-4 lg:max-w-5xl lg:grid-cols-3">
       {OPCIONES.map((op, i) => {
         const Icon = op.icon;
         return (
@@ -77,24 +78,26 @@ const Opciones = ({ onSelect, contador }) => (
             }}
             whileHover={{ y: -4 }}
             whileTap={{ scale: 0.98 }}
-            className="group flex h-full flex-col rounded-3xl bg-white/[0.05] p-6 text-left ring-1 ring-white/10 backdrop-blur-md transition-colors hover:bg-white/[0.08] hover:ring-terceary/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-terceary sm:p-7"
+            className="group flex h-full items-start gap-4 rounded-3xl bg-white/[0.05] p-5 text-left ring-1 ring-white/10 backdrop-blur-md transition-colors hover:bg-white/[0.08] hover:ring-terceary/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-terceary sm:gap-5 sm:p-6 lg:flex-col lg:gap-0 lg:p-7"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-terceary/15 ring-1 ring-terceary/25 transition-transform group-hover:scale-105">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-terceary/15 ring-1 ring-terceary/25 transition-transform group-hover:scale-105 sm:h-12 sm:w-12">
               <Icon className="h-6 w-6 text-terceary" aria-hidden="true" />
             </div>
-            <h2 className="mt-5 font-bebasNeue text-2xl leading-tight tracking-wide text-white sm:text-3xl">
-              {op.title}
-            </h2>
-            <p className="mt-2 flex-1 font-montserratRegular text-sm leading-relaxed text-white/60">
-              {op.desc}
-            </p>
-            <span className="mt-6 inline-flex items-center gap-2 font-montserratBold text-xs uppercase tracking-[0.2em] text-terceary">
-              {op.cta}
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </span>
+            <div className="flex min-w-0 flex-1 flex-col self-stretch">
+              <h2 className="text-balance font-bebasNeue text-[1.4rem] leading-tight tracking-wide text-white sm:text-2xl lg:mt-5 lg:text-[1.75rem]">
+                {op.title}
+              </h2>
+              <p className="mt-1.5 flex-1 font-montserratRegular text-sm leading-relaxed text-white/60 lg:mt-2">
+                {op.desc}
+              </p>
+              <span className="mt-4 inline-flex items-center gap-2 font-montserratBold text-[11px] uppercase tracking-[0.18em] text-terceary sm:text-xs lg:mt-6">
+                {op.cta}
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </span>
+            </div>
           </motion.button>
         );
       })}
@@ -144,7 +147,7 @@ const CuentanosApp = () => {
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(ellipse_70%_60%_at_50%_100%,rgba(0,153,170,0.22),transparent)]" />
       </div>
 
-      <main className="relative z-10 mx-auto flex min-h-[80svh] w-full max-w-6xl flex-col items-center px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
+      <main className="relative z-10 mx-auto flex min-h-[80svh] w-full max-w-6xl flex-col items-center px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-16">
         <AnimatePresence mode="wait">
           {view === 'opciones' && <Opciones key="opciones" onSelect={setView} contador={contador} />}
           {view === 'espiritu' && (
